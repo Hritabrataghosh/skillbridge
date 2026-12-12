@@ -502,3 +502,25 @@ input[type="range"]::-moz-range-thumb { width: 16px; height: 16px; border-radius
   .auth-aside { border-right: 0; border-bottom: 1px solid var(--line); padding: 26px; }
   .auth-title { font-size: 22px; }
 }
+
+/* ---------------- demo mode ---------------- */
+
+.auth-demo-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
+.auth-demo-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px; }
+.auth-demo-card {
+  display: flex; flex-direction: column; gap: 5px; align-items: flex-start;
+  padding: 11px 12px; border-radius: 11px; cursor: pointer; text-align: left;
+  font: inherit; color: var(--text);
+  background: rgba(9, 14, 28, 0.62); border: 1px solid var(--line);
+  transition: border-color 0.15s, background 0.15s, transform 0.12s;
+}
+.auth-demo-card:hover {
+  border-color: rgba(52, 211, 153, 0.5); background: rgba(52, 211, 153, 0.1); transform: translateY(-1px);
+}
+.auth-demo-card svg { color: #6ee7b7; }
+.auth-demo-card-role { font-size: 12.5px; font-weight: 650; }
+.auth-demo-row-wrap { border-top: 1px solid var(--line); padding-top: 14px; margin-top: 4px; }
+
+@media (max-width: 720px) {
+  .auth-demo-grid { grid-template-columns: 1fr; }
+}

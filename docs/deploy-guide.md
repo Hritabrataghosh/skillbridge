@@ -132,16 +132,41 @@ The API still runs on Render (step 3A). Then:
 Change the API URL later? Change `VITE_API_BASE` in Vercel → **Redeploy** (Vite inlines env vars at build time, so
 editing the variable alone does nothing).
 
-### Front-end only (no `VITE_API_BASE` set)
+### Front-end only: demo mode (this is what your Vercel link shows)
 
-If you deploy the UI to Vercel **before** the API exists, the login screen renders normally and every request fails.
-The app now says so instead of showing a bare network error:
+A static deploy has no backend, so the login screen alone would be a dead end. Instead the bundle ships a
+**read-only demo**: `web/src/demo/fixtures.js` holds a captured snapshot of real API responses, and
+`web/src/demo/mock.js` answers the same endpoints from it.
 
-> *Cannot reach the SkillBridge API. This UI is deployed, but the Java API is not running at this address — start it
-> locally or deploy it (see docs/deploy-guide.md) and set VITE_API_BASE.*
+Visitors see **Open demo** on the login screen with three cards:
 
-That is fine as a **screenshot/portfolio link**, but nothing can be signed into until step 3A exists. The upgrade is
-two clicks: deploy the API on Render, then add `VITE_API_BASE` in Vercel → **Redeploy**.
+| Card | Opens as | Screens |
+|---|---|---|
+| Student | Aarav Mehta (21CSE001) | own profile, ranked matches, gap analysis, assessment questions, applications |
+| Recruiter | HR — AyurTech AI Labs | company postings, explainable shortlist, hiring pipeline |
+| Placement Officer | Placement Cell (TPO-9001) | cohort dashboard, branch analytics, every student, accounts + sign-in audit |
+
+Once inside, a **`Demo data`** chip sits in the top bar, and anything that would write (apply, post an opening, move a
+stage, submit an assessment, export a report) shows a toast: *"… needs the live Java API. This deployment hosts the UI
+only — the demo is read-only."* Nothing pretends to save.
+
+Real login still works whenever the API is reachable — demo mode is opt-in (`sessionStorage.skillbridge.demo`) and
+"Sign out" clears it. Typing a non-demo email in demo mode is refused with a hint listing the three demo accounts.
+
+**Refreshing the snapshot** (only when the seed data or endpoints change):
+
+```bash
+java -cp "out:lib/*" com.skillbridge.web.ApiServer 8080     # terminal 1
+cd web && npm i -D playwright && npx playwright install chromium
+node tools/harvest-demo.mjs                                  # terminal 2, from the project root
+npm run build
+```
+
+`tools/harvest-demo.mjs` signs in as each demo role, walks every screen (and every dropdown variant), and rewrites
+`fixtures.js`. If you skip this, the demo simply shows the data as it was when the snapshot was taken.
+
+Upgrade to the real thing: deploy the API (step 3A), add `VITE_API_BASE` in Vercel, **Redeploy**. Demo mode then stays
+available as a fallback but normal sign-in works.
 
 ---
 

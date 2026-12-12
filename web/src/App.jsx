@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useState } from 'react'
 import Icon from './components/Icons.jsx'
 import { Toasts } from './components/Ui.jsx'
 import { apiGet, apiPost, initials, loadToken, setToken } from './api'
+import { demoRole, isDemo, startDemo, stopDemo } from './demo/mock.js'
 import Auth from './pages/Auth.jsx'
 import Dashboard from './pages/Dashboard.jsx'
 import Student from './pages/Student.jsx'
@@ -75,6 +76,7 @@ export default function App() {
       /* token may already be gone - nothing to do */
     }
     setToken('')
+    if (isDemo()) stopDemo()
     setSession(null)
     setStudents([])
     setOpportunities([])
@@ -96,6 +98,15 @@ export default function App() {
       )
     }
   }, [toast])
+
+  /* demo mode: no token, no API - open the selected role straight away */
+  useEffect(() => {
+    if (!isDemo()) return
+    const demoState = startDemo(demoRole())
+    setSession(demoState)
+    setRoute(NAV_BY_ROLE[demoState.roleCode]?.[0] || 'student')
+    setBooting(false)
+  }, [])
 
   /* restore a previous session on reload */
   useEffect(() => {
@@ -148,6 +159,14 @@ export default function App() {
     loadContext()
   }, [loadContext])
 
+  const enterDemo = useCallback((roleCode) => {
+    const demoState = startDemo(roleCode)
+    setSession(demoState)
+    setRoute(NAV_BY_ROLE[demoState.roleCode]?.[0] || 'student')
+    setNotice('')
+    toast(`Demo mode as ${demoState.role} — snapshot data, read-only.`, 'ok')
+  }, [toast])
+
   const nav = useMemo(
     () => (session ? (NAV_BY_ROLE[session.roleCode] || []).map((id) => ({ id, ...ROUTES[id] })) : []),
     [session]
@@ -179,7 +198,7 @@ export default function App() {
   if (!session) {
     return (
       <>
-        <Auth onAuthed={onAuthed} notice={notice} />
+        <Auth onAuthed={onAuthed} notice={notice} onDemo={enterDemo} />
         <Toasts items={toasts} onDismiss={dismiss} />
       </>
     )
@@ -269,6 +288,11 @@ export default function App() {
           </div>
 
           <div className="topbar-right">
+            {isDemo() && (
+              <span className="chip good" title="Read-only snapshot of the Java API - no backend needed">
+                <Icon name="play" size={12} /> Demo data
+              </span>
+            )}
             <span className="pill-live">
               <span className="dot" /> {session.role} session
             </span>

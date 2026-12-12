@@ -1,3 +1,5 @@
+import { isDemo, mockRequest } from './demo/mock.js'
+
 // Fetch wrapper with bearer-token auth.
 // The token lives in localStorage when the browser allows it (the sandboxed
 // preview iframe does not), and always in memory as a fallback.
@@ -86,11 +88,24 @@ function send(path, options) {
   }).then(handle)
 }
 
+// Demo mode (static hosting, no Java API) answers from an in-browser snapshot.
+function demo(path, body, method = 'GET') {
+  return new Promise((resolve, reject) => {
+    try {
+      resolve(mockRequest(path, body, method))
+    } catch (problem) {
+      reject(problem instanceof ApiError ? problem : new ApiError(problem.message, problem.status ?? 0))
+    }
+  })
+}
+
 export function apiGet(path) {
+  if (isDemo()) return demo(path)
   return send(path, { headers: headers() })
 }
 
 export function apiPost(path, body) {
+  if (isDemo()) return demo(path, body, 'POST')
   return send(path, {
     method: 'POST',
     headers: headers({ 'Content-Type': 'application/json' }),

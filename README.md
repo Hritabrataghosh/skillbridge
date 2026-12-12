@@ -14,6 +14,9 @@ Three role-based portals in one application: **student**, **recruiter (industry)
 * **Login + 3 roles** — email login, roll number as password (PBKDF2-hashed), self-registration, bearer-token
   sessions and server-side authorisation for student / recruiter / officer. Users live in **MongoDB**
   (`skillbridge.users`), with an automatic file fallback. See `docs/auth-guide.md`.
+* **Demo mode for static hosting** — `web/src/demo/` holds a read-only snapshot of real API responses, so a
+  Vercel-only deployment (UI without the Java backend) still lets a visitor walk through all three roles.
+  "Open demo" on the login screen, `Demo data` chip in the app; writes explain that the live API is needed.
 * **Whole app mirrored into MongoDB** — students, postings and applications are stored as real documents
   (`skillbridge.students` / `.opportunities` / `.applications`), so Compass shows the full dataset, while
   `data/*.txt` stays as the offline copy.
@@ -259,6 +262,7 @@ skillbridge/
 │   ├── src/styles.css         design system (dark glass, animations, responsive)
 │   ├── src/components/        Icons.jsx, Charts.jsx (SVG), Ui.jsx
 │   ├── src/pages/             Auth, Dashboard, Student, Assessment, Recruiter, Officer
+│   ├── src/demo/              fixtures.js (captured API snapshot) + mock.js (read-only stand-in)
 │   └── dist/                  build output served by ApiServer
 ├── Dockerfile                 Cloud build: javac + vite build → one container (API + UI)
 ├── render.yaml                Render blueprint (Docker, free tier, health check /api/health)

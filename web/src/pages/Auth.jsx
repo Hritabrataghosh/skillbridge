@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import Icon from '../components/Icons.jsx'
 import { apiPost } from '../api'
+import { DEMO_ACCOUNTS } from '../demo/mock.js'
 
 const ROLE_TABS = [
   { code: 'STUDENT', label: 'Student', hint: 'Roll number is your password' },
@@ -16,7 +17,13 @@ const DEMO = [
 
 const BRANCHES = ['CSE', 'IT', 'AIML', 'ECE', 'MECH', 'CIVIL']
 
-export default function Auth({ onAuthed, notice }) {
+const DEMO_ROLES = [
+  { code: 'STUDENT', icon: 'user' },
+  { code: 'RECRUITER', icon: 'briefcase' },
+  { code: 'OFFICER', icon: 'chart' }
+]
+
+export default function Auth({ onAuthed, notice, onDemo }) {
   const [mode, setMode] = useState('login')
   const [form, setForm] = useState({
     email: '',
@@ -94,6 +101,36 @@ export default function Auth({ onAuthed, notice }) {
         </ul>
 
         <div className="auth-demo">
+          <div className="auth-demo-head">
+            <span className="chip good"><Icon name="play" size={12} /> Open demo</span>
+            <span className="faint" style={{ fontSize: 11.5 }}>
+              no sign-in needed — explore the portal with real snapshot data
+            </span>
+          </div>
+          <div className="auth-demo-grid">
+            {DEMO_ROLES.map((item) => {
+              const account = DEMO_ACCOUNTS[item.code]
+              return (
+                <button
+                  key={item.code}
+                  type="button"
+                  className="auth-demo-card"
+                  onClick={() => onDemo?.(item.code)}
+                >
+                  <Icon name={item.icon} size={15} />
+                  <span className="auth-demo-card-role">{account.role}</span>
+                  <span className="faint" style={{ fontSize: 11 }}>{account.blurb}</span>
+                </button>
+              )
+            })}
+          </div>
+          <div className="faint" style={{ fontSize: 11, marginTop: 8 }}>
+            Read-only: the demo answers from a captured snapshot of the Java API, so sign-in, applying or
+            posting needs the live API running.
+          </div>
+        </div>
+
+        <div className="auth-demo-row-wrap">
           <div className="section-title" style={{ marginBottom: 8 }}>Demo accounts — click to fill</div>
           <div className="stack-8">
             {DEMO.map((demo) => (
