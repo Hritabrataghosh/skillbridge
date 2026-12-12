@@ -150,8 +150,19 @@ Once inside, a **`Demo data`** chip sits in the top bar, and anything that would
 stage, submit an assessment, export a report) shows a toast: *"… needs the live Java API. This deployment hosts the UI
 only — the demo is read-only."* Nothing pretends to save.
 
-Real login still works whenever the API is reachable — demo mode is opt-in (`sessionStorage.skillbridge.demo`) and
-"Sign out" clears it. Typing a non-demo email in demo mode is refused with a hint listing the three demo accounts.
+**On a deployment with no backend, signing in does not dead-end.** The app probes `/api/health` at start-up:
+
+* if no API answers, the login card shows *"No Java API detected at this address…"*;
+* typing a **demo account** (e.g. `aarav.mehta@student.skillbridge.edu` + `21CSE001`) opens that role's demo with a
+  toast instead of an error — same as clicking the card;
+* a wrong password for a demo email says what the demo password is; any other email explains that the deployment has
+  no backend; **Register** says registration needs the live API.
+
+This matters because a static host answers `POST /api/*` with **405** (Vercel) or **501** (`python -m http.server`),
+which used to surface as a bare *"Request failed (405)"*. Both are now recognised as "no backend here".
+
+Real login works whenever the API is reachable — the banner disappears, requests are genuine, and demo mode is opt-in
+(`sessionStorage.skillbridge.demo`, cleared by "Sign out").
 
 **Refreshing the snapshot** (only when the seed data or endpoints change):
 

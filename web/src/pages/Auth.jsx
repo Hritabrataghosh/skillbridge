@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import Icon from '../components/Icons.jsx'
 import { apiPost } from '../api'
-import { DEMO_ACCOUNTS } from '../demo/mock.js'
+import { DEMO_ACCOUNTS, demoAccountFor, demoRoleForCredentials } from '../demo/mock.js'
 
 const ROLE_TABS = [
   { code: 'STUDENT', label: 'Student', hint: 'Roll number is your password' },
@@ -23,7 +23,7 @@ const DEMO_ROLES = [
   { code: 'OFFICER', icon: 'chart' }
 ]
 
-export default function Auth({ onAuthed, notice, onDemo }) {
+export default function Auth({ onAuthed, notice, onDemo, apiDown = false }) {
   const [mode, setMode] = useState('login')
   const [form, setForm] = useState({
     email: '',
@@ -60,7 +60,29 @@ export default function Auth({ onAuthed, notice, onDemo }) {
       const session = await apiPost(`/api/auth/${mode}`, payload)
       onAuthed(session)
     } catch (apiError) {
-      setError(apiError.message)
+      // Static hosting (Vercel) has no Java API. Rather than dead-ending the
+      // visitor, accept the demo credentials and open the snapshot instead.
+      if (apiError.offline && mode === 'login') {
+        const roleCode = demoRoleForCredentials(form.email, form.password)
+        if (roleCode) {
+          setError('')
+          onDemo?.(roleCode, 'No Java API at this address — opened the demo snapshot with that account.')
+          return
+        }
+        const known = demoAccountFor(form.email)
+        setError(
+          known
+            ? `This deployment has no backend, so passwords are not checked. The demo password for ` +
+              `${known.email} is ${known.rollNo} — or click "Open demo".`
+            : apiError.message
+        )
+        return
+      }
+      setError(
+        apiError.offline && mode === 'register'
+          ? 'Registration needs the live Java API. This deployment hosts the UI only — use "Open demo".'
+          : apiError.message
+      )
     } finally {
       setBusy(false)
     }
@@ -149,6 +171,15 @@ export default function Auth({ onAuthed, notice, onDemo }) {
 
       <main className="auth-main">
         <form className="card auth-card" onSubmit={submit}>
+          {apiDown && (
+            <div className="auth-alert info" style={{ marginBottom: 14 }}>
+              <Icon name="info" size={15} />
+              <span>
+                No Java API detected at this address — this deployment serves the UI only. Sign in with a demo
+                account and you'll land in the read-only demo, or use <strong>Open demo</strong>.
+              </span>
+            </div>
+          )}
           <div className="seg" style={{ width: '100%', marginBottom: 18 }}>
             <button
               type="button"

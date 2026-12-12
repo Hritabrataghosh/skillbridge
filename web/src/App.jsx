@@ -58,6 +58,7 @@ export default function App() {
   const [opportunities, setOpportunities] = useState([])
   const [pickRoll, setPickRoll] = useState('')
   const [toasts, setToasts] = useState([])
+  const [apiDown, setApiDown] = useState(false)
 
   const toast = useCallback((message, type = 'info') => {
     const id = Date.now() + Math.random()
@@ -98,6 +99,14 @@ export default function App() {
       )
     }
   }, [toast])
+
+  /* is there a Java API behind this deployment at all? */
+  useEffect(() => {
+    if (isDemo()) return
+    apiGet('/api/health')
+      .then(() => setApiDown(false))
+      .catch(() => setApiDown(true))
+  }, [])
 
   /* demo mode: no token, no API - open the selected role straight away */
   useEffect(() => {
@@ -159,12 +168,12 @@ export default function App() {
     loadContext()
   }, [loadContext])
 
-  const enterDemo = useCallback((roleCode) => {
+  const enterDemo = useCallback((roleCode, message = '') => {
     const demoState = startDemo(roleCode)
     setSession(demoState)
     setRoute(NAV_BY_ROLE[demoState.roleCode]?.[0] || 'student')
     setNotice('')
-    toast(`Demo mode as ${demoState.role} — snapshot data, read-only.`, 'ok')
+    toast(message || `Demo mode as ${demoState.role} — snapshot data, read-only.`, 'ok')
   }, [toast])
 
   const nav = useMemo(
@@ -198,7 +207,7 @@ export default function App() {
   if (!session) {
     return (
       <>
-        <Auth onAuthed={onAuthed} notice={notice} onDemo={enterDemo} />
+        <Auth onAuthed={onAuthed} notice={notice} onDemo={enterDemo} apiDown={apiDown} />
         <Toasts items={toasts} onDismiss={dismiss} />
       </>
     )

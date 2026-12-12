@@ -55,7 +55,11 @@ export class ApiError extends Error {
   }
 }
 
-async function handle(response) {
+// A static host answers POST /api/* with 405 (Vercel), 501 (python -m http.server)
+// or 404; in every case there is no backend behind the origin.
+const NO_BACKEND = new Set([0, 404, 405, 501])
+
+async function handle(response, path = '') {
   const text = await response.text()
   let data = {}
   try {
@@ -64,6 +68,16 @@ async function handle(response) {
     data = {}
   }
   if (!response.ok) {
+    const apiPath = String(path).startsWith('/api/')
+    if (apiPath && NO_BACKEND.has(response.status)) {
+      const offline = new ApiError(
+        'This deployment hosts the UI only — there is no Java API behind it. ' +
+          'Use "Open demo" to explore the portal, or run the API locally (docs/deploy-guide.md).',
+        response.status
+      )
+      offline.offline = true
+      throw offline
+    }
     throw new ApiError(data.error || `Request failed (${response.status})`, response.status)
   }
   return data
@@ -83,9 +97,13 @@ const OFFLINE_MESSAGE =
   ' — start it locally or deploy it (see docs/deploy-guide.md) and set VITE_API_BASE.'
 
 function send(path, options) {
-  return fetch(apiUrl(path), options).catch(() => {
-    throw new ApiError(OFFLINE_MESSAGE, 0)
-  }).then(handle)
+  return fetch(apiUrl(path), options)
+    .catch(() => {
+      const offline = new ApiError(OFFLINE_MESSAGE, 0)
+      offline.offline = true
+      throw offline
+    })
+    .then((response) => handle(response, path))
 }
 
 // Demo mode (static hosting, no Java API) answers from an in-browser snapshot.

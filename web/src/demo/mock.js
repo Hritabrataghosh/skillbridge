@@ -99,6 +99,20 @@ export function demoSession() {
   }
 }
 
+/** If these credentials belong to a demo account, return its role code. */
+export function demoRoleForCredentials(email, password) {
+  const roleCode = BY_EMAIL[String(email || '').trim().toLowerCase()]
+  if (!roleCode) return ''
+  const account = DEMO_ACCOUNTS[roleCode]
+  return String(password || '').trim().toUpperCase() === account.rollNo.toUpperCase() ? roleCode : ''
+}
+
+/** Is this email one of the three demo accounts (regardless of password)? */
+export function demoAccountFor(email) {
+  const roleCode = BY_EMAIL[String(email || '').trim().toLowerCase()]
+  return roleCode ? DEMO_ACCOUNTS[roleCode] : null
+}
+
 /** Thrown for anything that would need the real API. */
 function blocked(what) {
   return {
