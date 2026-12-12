@@ -1,0 +1,13 @@
+# rollNo | name | branch | cgpa | graduationYear | Skill=Score;... | certifications
+21CSE001|Aarav Mehta|CSE|8.4|2027|Java=70;SQL=65;DSA=60;Spring Boot=55;Git=60;Communication=70;Problem Solving=65;Machine Learning=40|Oracle Java Foundations;AWS Cloud Practitioner
+21CSE002|Diya Sharma|CSE|9.1|2027|Java=90;SQL=80;DSA=85;Spring Boot=75;Git=80;Communication=85;Problem Solving=90;Machine Learning=60|Spring Boot REST Certificate;NPTEL DSA (Elite)
+21CSE003|Rohan Das|CSE|7.2|2027|Java=45;SQL=50;DSA=40;Spring Boot=30;Git=55;Communication=45;Problem Solving=50;Machine Learning=25|Git Intermediate
+21CSE004|Priya Verma|CSE|8.0|2027|Java=75;SQL=60;DSA=70;Spring Boot=50;Git=65;Communication=70;Problem Solving=60;Machine Learning=45|Placement-prep DSA Sprint
+21IT001|Sneha Iyer|IT|8.8|2027|Java=85;SQL=75;DSA=80;Spring Boot=65;Git=75;Communication=80;Problem Solving=70;Machine Learning=55|Full Stack Internship Certificate
+21IT002|Kabir Nair|IT|6.9|2027|Java=40;SQL=45;DSA=35;Spring Boot=25;Git=50;Communication=40;Problem Solving=45;Machine Learning=20|Linux Basics
+21IT003|Farhan Khan|IT|7.5|2027|Java=60;SQL=70;DSA=55;Spring Boot=45;Git=60;Communication=55;Problem Solving=60;Machine Learning=35|SQL for Data Analysis
+21AI001|Ishita Roy|AIML|9.3|2027|Java=80;SQL=70;DSA=90;Spring Boot=60;Git=70;Communication=85;Problem Solving=80;Machine Learning=90|ML Specialisation;Kaggle Competition Top 10%
+21AI002|Aditya Bose|AIML|7.8|2027|Java=55;SQL=60;DSA=65;Spring Boot=40;Git=60;Communication=55;Problem Solving=60;Machine Learning=70|Pandas Data Cleaning Track
+21AI003|Tanmay Joshi|AIML|7.0|2027|Java=50;SQL=55;DSA=45;Spring Boot=30;Git=45;Communication=50;Problem Solving=55;Machine Learning=65|Python Automation
+21EC001|Ananya Ghosh|ECE|8.1|2027|Java=65;SQL=55;DSA=60;Spring Boot=35;Git=50;Communication=60;Problem Solving=55;Machine Learning=50|Embedded C Workshop
+21EC002|Vivek Menon|ECE|6.4|2027|Java=35;SQL=40;DSA=30;Spring Boot=20;Git=40;Communication=35;Problem Solving=40;Machine Learning=25|Communication Skills Workshop

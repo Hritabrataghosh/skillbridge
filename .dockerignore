@@ -1,0 +1,13 @@
+.git
+.gitignore
+out
+sources.txt
+web/node_modules
+web/.vite
+docs
+reports
+uploaded
+*.zip
+data/users.txt
+data/auth.log
+.vercel

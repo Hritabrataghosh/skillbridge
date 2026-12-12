@@ -1,0 +1,6 @@
+# id | type | organization | title | location | stipend | Skill:Level:Weight;... | open
+OPP-001|INTERNSHIP|AyurTech AI Labs|Backend Developer Intern (Java)|Pune|25000|Java:75:1.5;SQL:65:1.2;Spring Boot:60:1.3;Git:50:0.8;Communication:60:0.7|true
+OPP-002|PLACEMENT|TechCorp Solutions|Software Engineer Trainee|Bengaluru|45000|DSA:70:2.0;Java:70:1.2;SQL:60:1.0;Problem Solving:70:1.0|true
+OPP-003|INTERNSHIP|Infosys Springboard|Data Analytics Intern|Remote|15000|Python:60:1.2;SQL:70:1.5;Data Cleaning:55:1.0;Communication:55:0.6|true
+OPP-004|PLACEMENT|All India Institute of Ayurveda|Health Informatics Associate|New Delhi|38000|Python:65:1.2;Machine Learning:60:1.4;Data Cleaning:60:0.9;Documentation:55:0.8|true
+OPP-005|FACULTY_FDP|NIT Tiruchirappalli|FDP: Health Informatics & Research Collaboration|Tiruchirappalli|0|Machine Learning:55:1.0;Documentation:65:1.0;Communication:70:1.0|true

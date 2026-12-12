@@ -1,0 +1,33 @@
+# ---- Java build output ----
+out/
+sources.txt
+*.class
+
+# ---- Node / Vite ----
+web/node_modules/
+web/.vite/
+web/dist/            # remove this line if you want Vercel to be able to fall back to a prebuilt dist/
+npm-debug.log*
+.npm/
+
+# ---- runtime data (machine-specific, contains password hashes and audit logs) ----
+data/users.txt
+data/auth.log
+data/*.tmp
+
+# ---- generated reports ----
+reports/*.csv
+reports/*.html
+
+# ---- secrets / local env ----
+.env
+.env.local
+.env.*.local
+!.env.example
+.vercel/
+
+# ---- editors / OS ----
+.DS_Store
+Thumbs.db
+*.log
+.idea/

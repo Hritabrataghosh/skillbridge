@@ -1,0 +1,21 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "type": "java",
+      "name": "Run SkillBridge (Main)",
+      "request": "launch",
+      "mainClass": "com.skillbridge.Main",
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal"
+    },
+    {
+      "type": "java",
+      "name": "Run SelfTest suite",
+      "request": "launch",
+      "mainClass": "com.skillbridge.test.SelfTest",
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal"
+    }
+  ]
+}

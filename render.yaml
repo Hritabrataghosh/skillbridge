@@ -1,0 +1,18 @@
+# Render blueprint: one Docker web service = Java API + React UI on a single URL.
+# In Render: New + → Blueprint → pick this repo, then paste your Atlas URI when asked.
+services:
+  - type: web
+    name: skillbridge
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/health
+    envVars:
+      - key: MONGODB_URI            # mongodb+srv://user:pass@cluster.mongodb.net  (Atlas)
+        sync: false
+      - key: SKILLBRIDGE_USER_STORE
+        value: mongo                # fail loudly instead of falling back to an ephemeral file
+      - key: SKILLBRIDGE_DATA_STORE
+        value: mongo
+      - key: SKILLBRIDGE_AUDIT_STORE
+        value: mongo
